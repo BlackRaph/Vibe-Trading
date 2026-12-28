@@ -49,6 +49,7 @@ _LISTINGS: dict[str, tuple[str, str]] = {
     "ENI.MI": ("EUR", "borsa_italiana"),
     "NESN.SW": ("CHF", "six"),
     "PKO.WA": ("PLN", "gpw"),
+    "VOLV-B.ST": ("SEK", "nasdaq_stockholm"),
 }
 
 
@@ -96,7 +97,7 @@ def test_lowercase_hosts_in_source_urls_are_not_read_as_symbols() -> None:
     assert _scan_symbols(text) == {"1COV.DE"}
 
 
-@pytest.mark.parametrize("symbol", ["VOLV-B.ST", "BHP.AX", "SAP.XETRA"])
+@pytest.mark.parametrize("symbol", ["NOKIA.HE", "BHP.AX", "SAP.XETRA"])
 def test_venues_without_a_route_are_still_refused(symbol: str) -> None:
     with pytest.raises(ValueError, match="Unsupported market identity"):
         data_market(symbol)
@@ -124,7 +125,7 @@ def test_both_yahoo_loaders_take_the_symbol_verbatim(symbol: str) -> None:
 
 @pytest.mark.parametrize(
     ("symbol", "wrong"),
-    [("SXR8.DE", "USD"), ("MC.PA", None), ("NESN.SW", "EUR"), ("PKO.WA", "EUR")],
+    [("SXR8.DE", "USD"), ("MC.PA", None), ("NESN.SW", "EUR"), ("PKO.WA", "EUR"), ("VOLV-B.ST", "EUR")],
 )
 def test_a_line_outside_the_venue_currency_is_refused(
     symbol: str, wrong: str | None
@@ -137,7 +138,7 @@ def test_a_line_outside_the_venue_currency_is_refused(
         normalize_declared_quote_currency(frame.copy(), symbol, wrong)
 
 
-@pytest.mark.parametrize("symbol", ["SAP.DE", "NESN.SW", "PKO.WA"])
+@pytest.mark.parametrize("symbol", ["SAP.DE", "NESN.SW", "PKO.WA", "VOLV-B.ST"])
 def test_get_market_data_serves_european_bars_with_their_currency(symbol: str) -> None:
     currency = _LISTINGS[symbol][0]
     with patch(

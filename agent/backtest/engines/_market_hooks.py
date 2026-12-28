@@ -161,9 +161,9 @@ _MARKET_PATTERNS = [
     (re.compile(r"^[A-Z0-9]+\.TWO?$", re.I), "taiwan_equity"),
     # European venues in Yahoo's suffix spelling: Xetra (SAP.DE), Euronext
     # Paris (MC.PA) and Amsterdam (ASML.AS), Borsa Italiana (ENI.MI), SIX
-    # (NESN.SW) and Warsaw (PKO.WA). One market, three currencies: the venue
+    # (NESN.SW), Warsaw (PKO.WA) and Stockholm (VOLV-B.ST). One market, four currencies: the venue
     # table below decides each line's currency.
-    (re.compile(r"^[A-Z0-9&.\-]+\.(DE|PA|AS|BR|MI|SW|WA)$", re.I), "europe_equity"),
+    (re.compile(r"^[A-Z0-9&.\-]+\.(DE|PA|AS|BR|MI|SW|WA|ST)$", re.I), "europe_equity"),
     (re.compile(r"^(?=[A-Z0-9]*[A-Z])[A-Z0-9]+-USDT$", re.I), "crypto"),
     (re.compile(r"^(?=[A-Z0-9]*[A-Z])[A-Z0-9]+/USDT$", re.I), "crypto"),
     # USD-M perpetuals in their documented BASE-USDT-PERP spelling
@@ -347,6 +347,7 @@ _EUROPE_VENUE_CURRENCY: dict[str, str] = {
     "MI": "EUR",
     "SW": "CHF",
     "WA": "PLN",
+    "ST": "SEK",
 }
 
 
@@ -381,7 +382,7 @@ def europe_venue_currency(code: str) -> str | None:
         code: Ticker / symbol string, optionally ``local:``-prefixed.
 
     Returns:
-        ``"EUR"``, ``"CHF"`` or ``"PLN"`` for a routed European listing,
+        ``"EUR"``, ``"CHF"``, ``"PLN"`` or ``"SEK"`` for a routed European listing,
         ``None`` for anything else.
     """
     symbol = strip_local_prefix(code).strip()
